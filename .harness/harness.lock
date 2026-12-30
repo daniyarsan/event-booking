@@ -1,0 +1,57 @@
+{
+  "version": "1.1.0",
+  "stacks": [
+    "dotnet"
+  ],
+  "base_branch": "main",
+  "generated": {
+    ".harness/deny-commands.txt": {
+      "pkg": "64f495617d5e5d3c",
+      "live": "64f495617d5e5d3c"
+    },
+    ".harness/gates/documentation-structure-check.sh": {
+      "pkg": "446b18de62e722f1",
+      "live": "446b18de62e722f1"
+    },
+    ".harness/gates/post-edit-lint.sh": {
+      "pkg": "5c0cba7b3d56be83",
+      "live": "5c0cba7b3d56be83"
+    },
+    ".harness/gates/pre-bash-guard.sh": {
+      "pkg": "49f83056fc266196",
+      "live": "49f83056fc266196"
+    },
+    ".harness/gates/rules-inject.py": {
+      "pkg": "30e02b2be50b2c7e",
+      "live": "30e02b2be50b2c7e"
+    },
+    ".harness/gates/stop-gate.sh": {
+      "pkg": "429d4ee8f88a9163",
+      "live": "429d4ee8f88a9163"
+    },
+    ".harness/rules/doc-maintenance.md": {
+      "pkg": "1efc798d1ce962c1",
+      "live": "1efc798d1ce962c1"
+    },
+    ".harness/rules/local-runtime.md": {
+      "pkg": "8719a1a15b2ce87c",
+      "live": "8719a1a15b2ce87c"
+    },
+    ".harness/rules/migrations.md": {
+      "pkg": "f58e10b6fe4d26ca",
+      "live": "f58e10b6fe4d26ca"
+    },
+    ".harness/stack.sh": {
+      "pkg": "c101e67db5eda1a8",
+      "live": "c101e67db5eda1a8"
+    }
+  },
+  "rendered": {
+    "AGENTS.md": "6edcb27ecb6bde01",
+    "docs/README.md": "42536082c5ea0cb7",
+    "CLAUDE.md": "e90d9c242cb1b0fa",
+    ".claude/settings.json": "490eba0f874f208c",
+    ".codex/hooks.json": "b1cf7e2771f07e52"
+  },
+  "customized": {}
+}
