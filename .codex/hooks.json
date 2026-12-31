@@ -1,5 +1,5 @@
 {
-  "description": "Обвязка Codex над теми же гейтами .harness/gates/, что и у Claude. ВАЖНО: Codex считает timeout в СЕКУНДАХ, Claude в миллисекундах. Это единственная разница между двумя файлами обвязки; сами гейты общие.",
+  "description": "Обвязка Codex над теми же гейтами .harness/gates/, что и у Claude. ВАЖНО: Codex считает timeout в СЕКУНДАХ, Claude в секундах. Гейты общие.",
   "hooks": {
     "PreToolUse": [
       {

@@ -1,5 +1,5 @@
 {
-  "_comment": "Обвязка Claude Code над общими гейтами .harness/gates/. Таймауты в МИЛЛИСЕКУНДАХ. Зеркало для Codex: .codex/hooks.json (там секунды). Содержательная логика в гейтах, здесь только маршрутизация событий.",
+  "_comment": "Обвязка Claude Code над общими гейтами .harness/gates/. Таймауты в СЕКУНДАХ. Зеркало для Codex: .codex/hooks.json (там секунды). Содержательная логика в гейтах, здесь только маршрутизация событий.",
   "permissions": {
     "allow": [
       "Bash(git *)",
@@ -15,7 +15,7 @@
           {
             "type": "command",
             "command": "python3 \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}/.harness/gates/rules-inject.py\"",
-            "timeout": 10000
+            "timeout": 10
           }
         ]
       },
@@ -25,7 +25,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}/.harness/gates/pre-bash-guard.sh\"",
-            "timeout": 10000
+            "timeout": 10
           }
         ]
       }
@@ -37,7 +37,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}/.harness/gates/post-edit-lint.sh\"",
-            "timeout": 60000
+            "timeout": 60
           }
         ]
       }
@@ -49,7 +49,7 @@
           {
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR:-$(git rev-parse --show-toplevel)}/.harness/gates/stop-gate.sh\"",
-            "timeout": 900000
+            "timeout": 900
           }
         ]
       }

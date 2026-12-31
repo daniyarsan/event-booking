@@ -68,7 +68,7 @@ EventBooking.slnx: src/EventBooking.Api → Application через Infrastructur
 ## Гейты
 
 Механика, а не обещания. Все гейты лежат в `.harness/gates/` и подключены к обоим рантаймам
-(`.claude/settings.json` в миллисекундах, `.codex/hooks.json` в секундах).
+(`.claude/settings.json` в секундах, `.codex/hooks.json` в секундах).
 
 | Гейт | Когда | Что делает |
 |---|---|---|

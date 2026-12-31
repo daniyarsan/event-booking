@@ -103,7 +103,7 @@ def parse_rule(path: Path) -> tuple[list[str], str]:
 
 
 def target_paths(payload: dict) -> list[str]:
-    """Пути, которых касается вызов. Для Bash разбираем команду грубо, но полезно."""
+    """Пути, которых касается вызов. Для Codex учитываем заголовки патча."""
     ti = payload.get("tool_input") or {}
     found = []
     for key in ("file_path", "path", "notebook_path"):
@@ -112,7 +112,24 @@ def target_paths(payload: dict) -> list[str]:
     for edit in ti.get("edits") or []:
         if isinstance(edit, dict) and edit.get("file_path"):
             found.append(str(edit["file_path"]))
-    return found
+    if payload.get("tool_name") == "apply_patch":
+        for line in (ti.get("command") or "").splitlines():
+            match = re.fullmatch(r"\*\*\* (Add File|Update File|Delete File|Move to): (.+)", line)
+            if match:
+                found.append(match[2])
+    return list(dict.fromkeys(found))
+
+
+def lint_paths() -> int:
+    payload = json.load(sys.stdin)
+    base = Path(payload.get("cwd") or os.getcwd()).resolve()
+    root = Path(sys.argv[2]).resolve()
+    paths = target_paths(payload) or [os.environ.get("CLAUDE_FILE_PATH", "")]
+    for raw in paths:
+        path = (base / raw).resolve()
+        if path.is_relative_to(root) and path.is_file():
+            sys.stdout.buffer.write(os.fsencode(path) + b"\0")
+    return 0
 
 
 def main() -> int:
@@ -122,6 +139,8 @@ def main() -> int:
         return 0
 
     repo = os.environ.get("CLAUDE_PROJECT_DIR") or payload.get("cwd") or os.getcwd()
+    if payload.get("tool_name") == "apply_patch":
+        repo = Path(__file__).resolve().parents[2]
     rules_dir = Path(repo) / ".harness" / "rules"
     if not rules_dir.is_dir():
         return 0
@@ -133,7 +152,7 @@ def main() -> int:
     rel_paths = []
     for p in paths:
         try:
-            rel_paths.append(str(Path(p).resolve().relative_to(Path(repo).resolve())))
+            rel_paths.append(str((Path(payload.get("cwd") or os.getcwd()) / p).resolve().relative_to(Path(repo).resolve())))
         except (ValueError, OSError):
             rel_paths.append(p)
 
@@ -182,4 +201,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(lint_paths() if sys.argv[1:2] == ["--lint-paths"] else main())
